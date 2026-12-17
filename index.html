@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Presentación 3D</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="/src/styles/base.css" />
+    <link rel="stylesheet" href="/src/styles/themes.css" />
+  </head>
+  <body>
+    <div id="viewport" class="viewport">
+      <canvas id="stage"></canvas>
+      <main id="ui" class="ui-layer"></main>
+    </div>
+    <aside id="lightbox" hidden></aside>
+    <nav id="menu" aria-label="Secciones"></nav>
+    <div id="loader"><span></span></div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

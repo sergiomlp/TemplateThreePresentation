@@ -1,0 +1,4 @@
+{
+  "default": { "slot": "lit", "color": "#8f7cff", "params": { "roughness": 0.35, "metalness": 0.2 }, "vfx": [] },
+  "Matcap": { "slot": "matcap", "color": "#5cf2a0" }
+}

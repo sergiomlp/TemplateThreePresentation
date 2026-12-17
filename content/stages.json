@@ -1,0 +1,50 @@
+{
+  "default": {
+    "camera": {
+      "position": [
+        0,
+        1,
+        6
+      ],
+      "target": [
+        0,
+        0,
+        0
+      ],
+      "fov": 40
+    },
+    "orbit": {
+      "enabled": true,
+      "azimuth": 40,
+      "polar": [
+        60,
+        110
+      ]
+    },
+    "lights": "studio"
+  },
+  "side": {
+    "camera": {
+      "position": [
+        -1.4,
+        0.8,
+        6
+      ],
+      "target": [
+        -1.4,
+        0,
+        0
+      ],
+      "fov": 40
+    },
+    "orbit": {
+      "enabled": true,
+      "azimuth": 40,
+      "polar": [
+        60,
+        110
+      ]
+    },
+    "lights": "studio"
+  }
+}

@@ -1,0 +1,38 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+[hidden] { display: none !important; }
+body { height: 100vh; display: grid; grid-template-columns: 300px 1fr 300px; overflow: hidden; font: 13px system-ui, sans-serif; color: #f1f1f8; background: #0b0b14; }
+main { display: flex; flex-direction: column; gap: 10px; min-width: 0; min-height: 0; padding: 14px; }
+.frame { flex: 1; min-height: 0; display: grid; place-items: center; container-type: size; }
+/* 16:9, igual que un proyector */
+/* El iframe mide 1280×720 y se escala: se ve igual que en el proyector */
+.stage-box { width: min(100cqw, 177.78cqh); aspect-ratio: 16 / 9; overflow: hidden; container-type: size; border: 1px solid #333348; border-radius: 8px; }
+#preview { width: 1280px; height: 720px; border: 0; transform-origin: 0 0; }
+.dock { overflow: auto; padding: 0 12px 24px; background: #12121f; }
+.dock details { border-bottom: 1px solid #2a2a40; padding: 10px 0; }
+.dock summary { cursor: pointer; font-weight: 700; color: #5cf2a0; text-transform: uppercase; font-size: 11px; letter-spacing: 0.08em; }
+.dock details > div { display: flex; flex-direction: column; gap: 8px; padding-top: 10px; }
+label { display: grid; grid-template-columns: 84px minmax(0, 1fr); align-items: center; gap: 8px; }
+label.wide { grid-template-columns: 1fr; gap: 4px; }
+input, select, textarea, button { min-width: 0; font: inherit; color: inherit; padding: 5px 8px; background: #1d1d30; border: 1px solid #34344f; border-radius: 6px; }
+textarea { resize: vertical; }
+input[type='color'] { padding: 0; height: 28px; }
+input[type='range'] { padding: 0; accent-color: #5cf2a0; }
+button { cursor: pointer; }
+button:hover, button[aria-pressed='true'] { border-color: #5cf2a0; }
+button.primary { background: #5cf2a0; color: #07140d; font-weight: 700; }
+.row { display: flex; gap: 6px; }
+.row > * { flex: 1; min-width: 0; }
+.row > button.icon { flex: 0 0 32px; }
+.item { display: flex; flex-direction: column; gap: 6px; padding: 8px; border: 1px solid #2a2a40; border-radius: 8px; }
+.nodes { display: flex; flex-direction: column; gap: 4px; max-height: 180px; overflow: auto; }
+.nodes button { flex-shrink: 0; text-align: left; }
+#timeline { display: flex; flex-direction: column; gap: 6px; }
+#timeline .row { align-items: center; }
+#timeline input[type='range'] { flex: 8; }
+#timeline strong { flex: 0 0 220px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+#status { min-height: 18px; color: #5cf2a0; white-space: pre-line; }
+
+@media (max-width: 900px) {
+  body { display: block; overflow: auto; }
+  main { height: 60vh; position: sticky; top: 0; background: #0b0b14; z-index: 1; }
+}

@@ -1,0 +1,7 @@
+{
+  "models": {
+    "demo": { "primitive": "torusKnot" },
+    "esfera": { "primitive": "sphere" }
+  },
+  "textures": {}
+}

@@ -1,0 +1,234 @@
+{
+  "finish": "realistic",
+  "transition": "motion",
+  "slides": [
+    {
+      "type": "title",
+      "section": "Inicio",
+      "notes": "Pulsa N para abrir la vista de presentador.",
+      "title": "Presentaciones en 3D",
+      "subtitle": "Avanza con D, flechas o scroll"
+    },
+    {
+      "type": "bullets",
+      "section": "Agenda",
+      "title": "Agenda",
+      "tag": "01",
+      "items": [
+        "Modelos 3D en vivo",
+        "Acabados intercambiables",
+        "Contenido como datos"
+      ],
+      "transition": "motion"
+    },
+    {
+      "type": "model",
+      "section": "Modelo",
+      "stage": "side",
+      "title": "Modelo con pasos",
+      "tag": "02",
+      "text": "Cada paso ejecuta una acción sobre el modelo, la cámara o el material.",
+      "models": [
+        {
+          "id": "demo",
+          "name": "hero"
+        }
+      ],
+      "steps": [
+        {
+          "do": "scaleIn",
+          "target": "hero"
+        },
+        {
+          "do": "tweenParam",
+          "target": "hero",
+          "param": "roughness",
+          "to": 0.05
+        },
+        {
+          "do": "camera",
+          "view": {
+            "position": [
+              -1.4,
+              2.5,
+              4.5
+            ],
+            "target": [
+              -1.4,
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "do": "highlight",
+          "target": "hero"
+        }
+      ],
+      "transition": "vertical"
+    },
+    {
+      "type": "compare",
+      "section": "Acabados",
+      "title": "Realista y toon",
+      "items": [
+        {
+          "label": "Realista",
+          "model": "demo",
+          "finish": "realistic"
+        },
+        {
+          "label": "Toon (placeholder)",
+          "model": "demo",
+          "finish": "toon"
+        }
+      ],
+      "transition": "horizontal"
+    },
+    {
+      "type": "inspect",
+      "section": "Docencia",
+      "title": "Inspección de malla",
+      "tag": "03",
+      "models": [
+        {
+          "id": "demo"
+        }
+      ],
+      "stage": "side",
+      "modes": [
+        "wireframe",
+        "normals",
+        "uv",
+        "final"
+      ],
+      "transition": "spin"
+    },
+    {
+      "type": "code",
+      "title": "Fragment shader",
+      "code": "uniform float uTime;\nvarying vec2 vUv;\n\nvoid main() {\n  float pulse = 0.5 + 0.5 * sin(uTime);\n  gl_FragColor = vec4(vUv, pulse, 1.0);\n}",
+      "highlights": [
+        [
+          1,
+          2
+        ],
+        [
+          5
+        ],
+        [
+          6
+        ]
+      ],
+      "transition": "zoom"
+    },
+    {
+      "type": "diagram",
+      "title": "Pipeline de un asset",
+      "kind": "flow",
+      "nodes": [
+        {
+          "title": "Blender",
+          "text": "Modelo y rig"
+        },
+        {
+          "title": "GLB",
+          "text": "Draco"
+        },
+        {
+          "title": "Studio",
+          "text": "Materiales"
+        },
+        {
+          "title": "Deck",
+          "text": "Pasos"
+        }
+      ],
+      "transition": "motion"
+    },
+    {
+      "type": "data",
+      "section": "Negocio",
+      "title": "Ejemplo de datos (ficticios)",
+      "chart": {
+        "labels": [
+          "Fase 1",
+          "Fase 2",
+          "Fase 3"
+        ],
+        "values": [
+          6,
+          4,
+          8
+        ]
+      },
+      "columns": [
+        "Fase",
+        "Contenido"
+      ],
+      "rows": [
+        [
+          "1",
+          "Motor"
+        ],
+        [
+          "2",
+          "Studio"
+        ],
+        [
+          "3",
+          "Extensiones"
+        ]
+      ],
+      "transition": "vertical"
+    },
+    {
+      "type": "quiz",
+      "section": "Quiz",
+      "question": "¿Qué mapa define la rugosidad?",
+      "options": [
+        "Albedo",
+        "Roughness",
+        "Emisivo"
+      ],
+      "answer": 1,
+      "transition": "horizontal"
+    },
+    {
+      "type": "cards",
+      "bloom": {
+        "strength": 0.3
+      },
+      "section": "Cierre",
+      "title": "Siguientes pasos",
+      "stage": "default",
+      "models": [
+        {
+          "id": "esfera",
+          "position": [
+            0,
+            0.2,
+            0
+          ],
+          "scale": 0.8,
+          "material": "Matcap"
+        }
+      ],
+      "cards": [
+        {
+          "title": "Modelos",
+          "text": "Copia tus GLB en public/models y regístralos en assets.json."
+        },
+        {
+          "title": "Shaders",
+          "text": "Edita los placeholders en content/shaders."
+        },
+        {
+          "title": "Slides",
+          "text": "Edita los slides en Studio o en content/deck.json."
+        }
+      ],
+      "transition": "spin"
+    }
+  ]
+}

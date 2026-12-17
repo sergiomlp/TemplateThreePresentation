@@ -1,0 +1,63 @@
+/* 4 presets gráficos (theme.json → "preset"). "neon" son los valores de base.css */
+@import '@fontsource/oswald/400.css';
+@import '@fontsource/oswald/700.css';
+@import '@fontsource/baloo-2/500.css';
+@import '@fontsource/baloo-2/800.css';
+
+/* ── Revista: editorial, Times New Roman ───────────────── */
+:root[data-preset='revista'] {
+  --bg-a: #f6f1e7; --bg-b: #e8e0d0; --text: #161310; --muted: #5a5248;
+  --accent: #b3261e; --on-accent: #fff; --line: rgb(22 19 16 / 0.22);
+  --panel: rgb(255 252 245 / 0.95);
+  --font: 'Times New Roman', 'Liberation Serif', Times, serif;
+}
+[data-preset='revista'] :is(.panel, .sheet, .card) { border-radius: 0; border-width: 4px 0 1px; border-color: var(--text) transparent var(--line); backdrop-filter: none; }
+[data-preset='revista'] .title-block h1 { font-size: clamp(2.6rem, 8vw, 7rem); letter-spacing: -0.025em; line-height: 0.95; }
+[data-preset='revista'] .title-block p { font-style: italic; border-top: 1px solid var(--text); padding-top: 12px; }
+[data-preset='revista'] .panel h2, [data-preset='revista'] .sheet h2 { font-size: 2.2rem; line-height: 1.05; border-bottom: 1px solid var(--line); padding-bottom: 8px; }
+[data-preset='revista'] .panel p { font-size: 1.1rem; }
+[data-preset='revista'] .tag { background: none; color: var(--accent); padding: 0; letter-spacing: 0.2em; }
+[data-preset='revista'] .brand { font-style: italic; font-size: 1.3rem; }
+
+/* ── Táctico: inspiración shooter competitivo ──────────── */
+:root[data-preset='tactico'] {
+  --bg-a: #0f1923; --bg-b: #1d2b38; --text: #ece8e1; --muted: #9fadb8;
+  --accent: #ff4655; --on-accent: #0f1923; --line: rgb(236 232 225 / 0.18);
+  --panel: rgb(15 25 35 / 0.94);
+  --font: 'Oswald', 'Arial Narrow', sans-serif;
+}
+[data-preset='tactico'] .viewport {
+  background:
+    linear-gradient(115deg, transparent 72%, rgb(255 70 85 / 0.16) 72% 84%, transparent 84% 86%, rgb(255 70 85 / 0.5) 86% 86.4%, transparent 86.4%),
+    repeating-linear-gradient(0deg, rgb(236 232 225 / 0.035) 0 1px, transparent 1px 48px),
+    linear-gradient(var(--bg-a), var(--bg-b));
+}
+[data-preset='tactico'] :is(h1, h2, .card strong, .brand, #menu button) { text-transform: uppercase; letter-spacing: 0.04em; }
+[data-preset='tactico'] :is(.panel, .sheet, .card, .option) {
+  border-radius: 0; border-width: 0 0 0 4px; border-color: var(--accent);
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 22px), calc(100% - 22px) 100%, 0 100%);
+}
+[data-preset='tactico'] .title-block h1 { font-size: clamp(2.8rem, 8vw, 7rem); text-shadow: 6px 6px 0 rgb(255 70 85 / 0.55); }
+[data-preset='tactico'] .tag { border-radius: 0; transform: skewX(-12deg); }
+[data-preset='tactico'] #menu button i { border-radius: 0; transform: skewX(-30deg); }
+
+/* ── Indie: cálido, dibujado, tipo juego narrativo ─────── */
+:root[data-preset='indie'] {
+  --bg-a: #ffd98a; --bg-b: #f29a5c; --text: #3b1d16; --muted: #6e4030;
+  --accent: #0f7c72; --on-accent: #fff6e0; --line: rgb(59 29 22 / 0.3);
+  --panel: #fff4dc;
+  --font: 'Baloo 2', 'Comic Sans MS', cursive;
+}
+[data-preset='indie'] .viewport {
+  background:
+    radial-gradient(circle, rgb(192 57 43 / 0.16) 0 5px, transparent 6px) 0 0 / 46px 46px,
+    radial-gradient(circle, rgb(255 244 220 / 0.55) 0 3px, transparent 4px) 23px 23px / 46px 46px,
+    linear-gradient(var(--bg-a), var(--bg-b));
+}
+[data-preset='indie'] :is(.panel, .sheet, .card, .option) { border: 3px solid var(--text); border-radius: 24px; box-shadow: 6px 6px 0 var(--text); }
+[data-preset='indie'] .card:nth-child(odd) { rotate: -2deg; }
+[data-preset='indie'] .card:nth-child(even) { rotate: 2deg; }
+[data-preset='indie'] .title-block h1 { font-weight: 800; color: #a7321f; text-shadow: 4px 4px 0 #fff4dc; }
+[data-preset='indie'] .title-block p { color: var(--text); }
+[data-preset='indie'] .tag { border: 2px solid var(--text); }
+[data-preset='indie'] #menu button i { height: 8px; border: 2px solid var(--text); background: var(--panel); }
